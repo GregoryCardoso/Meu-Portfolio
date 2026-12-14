@@ -27,8 +27,8 @@
         'hero.ctaProjects': 'Projeleri gör',
         'hero.ctaCv': 'Özgeçmişi indir',
         'hero.photoAlt': 'Gregory Cardoso\'nun fotoğrafı',
-        'cv.href': 'curriculo-tr.pdf',
-        'cv.file': 'Gregory-Cardoso-Ozgecmis.pdf',
+        'cv.href': 'Gregory-Cardoso-Ozgecmis-TR.pdf',
+        'cv.file': 'Gregory-Cardoso-Ozgecmis-TR.pdf',
 
         'about.eyebrow': 'Hakkımda',
         'about.title': 'BT desteğinden yazılım geliştirmeye',
@@ -40,7 +40,7 @@
         'about.hl2Title': 'Bilişim Sistemleri',
         'about.hl2Text': 'CEFET/RJ\'de lisans, 2027\'de mezuniyet.',
         'about.hl3Title': 'Portekizce, İngilizce ve İspanyolca',
-        'about.hl3Text': 'Ana dili Portekizce; ileri düzey İngilizce; orta düzey İspanyolca.',
+        'about.hl3Text': 'Ana dili Portekizce<br>İleri düzey İngilizce<br>Orta düzey İspanyolca',
 
         'skills.eyebrow': 'Yetenekler',
         'skills.title': 'Çalıştığım teknolojiler',

@@ -27,8 +27,8 @@
         'hero.ctaProjects': 'Voir les projets',
         'hero.ctaCv': 'Télécharger le CV',
         'hero.photoAlt': 'Photo de Gregory Cardoso',
-        'cv.href': 'curriculo-fr.pdf',
-        'cv.file': 'Gregory-Cardoso-CV.pdf',
+        'cv.href': 'Gregory-Cardoso-CV-FR.pdf',
+        'cv.file': 'Gregory-Cardoso-CV-FR.pdf',
 
         'about.eyebrow': 'À propos de moi',
         'about.title': 'Du support informatique au développement logiciel',
@@ -40,7 +40,7 @@
         'about.hl2Title': 'Systèmes d\'information',
         'about.hl2Text': 'Licence au CEFET/RJ, fin prévue en 2027.',
         'about.hl3Title': 'Portugais, anglais et espagnol',
-        'about.hl3Text': 'Portugais langue maternelle ; anglais avancé ; espagnol intermédiaire.',
+        'about.hl3Text': 'Portugais langue maternelle<br>Anglais avancé<br>Espagnol intermédiaire',
 
         'skills.eyebrow': 'Compétences',
         'skills.title': 'Les technologies avec lesquelles je travaille',

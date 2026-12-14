@@ -1,0 +1,18 @@
+{
+  "redirects": [
+    { "source": "/curriculo.pdf", "destination": "/Gregory-Cardoso-Curriculo-PT.pdf", "permanent": true },
+    { "source": "/curriculo.html", "destination": "/Gregory-Cardoso-Curriculo-PT.html", "permanent": true },
+    { "source": "/curriculo-en.pdf", "destination": "/Gregory-Cardoso-Resume-EN.pdf", "permanent": true },
+    { "source": "/curriculo-en.html", "destination": "/Gregory-Cardoso-Resume-EN.html", "permanent": true },
+    { "source": "/curriculo-es.pdf", "destination": "/Gregory-Cardoso-CV-ES.pdf", "permanent": true },
+    { "source": "/curriculo-es.html", "destination": "/Gregory-Cardoso-CV-ES.html", "permanent": true },
+    { "source": "/curriculo-fr.pdf", "destination": "/Gregory-Cardoso-CV-FR.pdf", "permanent": true },
+    { "source": "/curriculo-fr.html", "destination": "/Gregory-Cardoso-CV-FR.html", "permanent": true },
+    { "source": "/curriculo-de.pdf", "destination": "/Gregory-Cardoso-Lebenslauf-DE.pdf", "permanent": true },
+    { "source": "/curriculo-de.html", "destination": "/Gregory-Cardoso-Lebenslauf-DE.html", "permanent": true },
+    { "source": "/curriculo-it.pdf", "destination": "/Gregory-Cardoso-CV-IT.pdf", "permanent": true },
+    { "source": "/curriculo-it.html", "destination": "/Gregory-Cardoso-CV-IT.html", "permanent": true },
+    { "source": "/curriculo-tr.pdf", "destination": "/Gregory-Cardoso-Ozgecmis-TR.pdf", "permanent": true },
+    { "source": "/curriculo-tr.html", "destination": "/Gregory-Cardoso-Ozgecmis-TR.html", "permanent": true }
+  ]
+}

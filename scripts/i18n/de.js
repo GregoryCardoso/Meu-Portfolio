@@ -27,8 +27,8 @@
         'hero.ctaProjects': 'Projekte ansehen',
         'hero.ctaCv': 'Lebenslauf herunterladen',
         'hero.photoAlt': 'Foto von Gregory Cardoso',
-        'cv.href': 'curriculo-de.pdf',
-        'cv.file': 'Gregory-Cardoso-Lebenslauf.pdf',
+        'cv.href': 'Gregory-Cardoso-Lebenslauf-DE.pdf',
+        'cv.file': 'Gregory-Cardoso-Lebenslauf-DE.pdf',
 
         'about.eyebrow': 'Über mich',
         'about.title': 'Vom IT-Support zur Softwareentwicklung',
@@ -40,7 +40,7 @@
         'about.hl2Title': 'Wirtschaftsinformatik',
         'about.hl2Text': 'Bachelorstudium am CEFET/RJ, Abschluss 2027.',
         'about.hl3Title': 'Portugiesisch, Englisch und Spanisch',
-        'about.hl3Text': 'Portugiesisch als Muttersprache; Englisch fortgeschritten; Spanisch mittleres Niveau.',
+        'about.hl3Text': 'Portugiesisch als Muttersprache<br>Englisch fortgeschritten<br>Spanisch mittleres Niveau',
 
         'skills.eyebrow': 'Kenntnisse',
         'skills.title': 'Technologien, mit denen ich arbeite',

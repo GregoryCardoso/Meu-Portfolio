@@ -78,9 +78,10 @@ Depois, abra o `index.html` no navegador ou use a extensão **Live Server** do V
 ## Estrutura
 
 ```
+├── vercel.json            redireciona os endereços antigos dos currículos (curriculo*.pdf) para os novos
 ├── index.html             página única com todas as seções (texto base em inglês)
-├── curriculo.html/.pdf    currículo em português (o HTML é a fonte do PDF)
-├── curriculo-xx.html/.pdf currículo em en, es, fr, de, it e tr
+├── Gregory-Cardoso-*.html/.pdf  currículos nos 7 idiomas (o HTML é a fonte do PDF):
+│                                Curriculo-PT, Resume-EN, CV-ES, CV-FR, Lebenslauf-DE, CV-IT, Ozgecmis-TR
 ├── styles/
 │   └── styles.css         estilos próprios (componentes, tema escuro, animações)
 ├── scripts/
@@ -102,7 +103,7 @@ Depois, abra o `index.html` no navegador ou use a extensão **Live Server** do V
 
 ### Como atualizar os currículos
 
-Edite o `curriculo*.html` do idioma e gere o PDF de novo (Chrome: Imprimir > Salvar como PDF, A4, sem cabeçalhos e rodapés). Mantenha as 7 versões com o mesmo conteúdo.
+Edite o `Gregory-Cardoso-*.html` do idioma e gere o PDF de novo (Chrome: Imprimir > Salvar como PDF, A4, sem cabeçalhos e rodapés). Mantenha as 7 versões com o mesmo conteúdo.
 
 ## Deploy
 

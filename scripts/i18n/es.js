@@ -27,8 +27,8 @@
         'hero.ctaProjects': 'Ver proyectos',
         'hero.ctaCv': 'Descargar CV',
         'hero.photoAlt': 'Foto de Gregory Cardoso',
-        'cv.href': 'curriculo-es.pdf',
-        'cv.file': 'Gregory-Cardoso-CV.pdf',
+        'cv.href': 'Gregory-Cardoso-CV-ES.pdf',
+        'cv.file': 'Gregory-Cardoso-CV-ES.pdf',
 
         'about.eyebrow': 'Sobre mí',
         'about.title': 'Del soporte de TI al desarrollo de software',
@@ -40,7 +40,7 @@
         'about.hl2Title': 'Sistemas de Información',
         'about.hl2Text': 'Licenciatura en el CEFET/RJ, finalización en 2027.',
         'about.hl3Title': 'Portugués, inglés y español',
-        'about.hl3Text': 'Portugués nativo; inglés avanzado; español intermedio.',
+        'about.hl3Text': 'Portugués nativo<br>Inglés avanzado<br>Español intermedio',
 
         'skills.eyebrow': 'Habilidades',
         'skills.title': 'Tecnologías con las que trabajo',
