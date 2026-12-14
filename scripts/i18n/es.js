@@ -40,7 +40,7 @@
         'about.hl2Title': 'Sistemas de Información',
         'about.hl2Text': 'Licenciatura en el CEFET/RJ, finalización en 2027.',
         'about.hl3Title': 'Portugués, inglés y español',
-        'about.hl3Text': 'Portugués nativo; inglés avanzado en lectura y escritura; español intermedio.',
+        'about.hl3Text': 'Portugués nativo; inglés avanzado; español intermedio.',
 
         'skills.eyebrow': 'Habilidades',
         'skills.title': 'Tecnologías con las que trabajo',

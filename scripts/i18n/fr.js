@@ -40,7 +40,7 @@
         'about.hl2Title': 'Systèmes d\'information',
         'about.hl2Text': 'Licence au CEFET/RJ, fin prévue en 2027.',
         'about.hl3Title': 'Portugais, anglais et espagnol',
-        'about.hl3Text': 'Portugais langue maternelle ; anglais avancé à l\'écrit et en lecture ; espagnol intermédiaire.',
+        'about.hl3Text': 'Portugais langue maternelle ; anglais avancé ; espagnol intermédiaire.',
 
         'skills.eyebrow': 'Compétences',
         'skills.title': 'Les technologies avec lesquelles je travaille',

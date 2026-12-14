@@ -40,7 +40,7 @@
         'about.hl2Title': 'Bilişim Sistemleri',
         'about.hl2Text': 'CEFET/RJ\'de lisans, 2027\'de mezuniyet.',
         'about.hl3Title': 'Portekizce, İngilizce ve İspanyolca',
-        'about.hl3Text': 'Ana dili Portekizce; ileri düzey İngilizce okuma ve yazma; orta düzey İspanyolca.',
+        'about.hl3Text': 'Ana dili Portekizce; ileri düzey İngilizce; orta düzey İspanyolca.',
 
         'skills.eyebrow': 'Yetenekler',
         'skills.title': 'Çalıştığım teknolojiler',

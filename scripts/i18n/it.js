@@ -40,7 +40,7 @@
         'about.hl2Title': 'Sistemi Informativi',
         'about.hl2Text': 'Laurea triennale al CEFET/RJ, conclusione nel 2027.',
         'about.hl3Title': 'Portoghese, inglese e spagnolo',
-        'about.hl3Text': 'Portoghese madrelingua; inglese avanzato in lettura e scrittura; spagnolo intermedio.',
+        'about.hl3Text': 'Portoghese madrelingua; inglese avanzato; spagnolo intermedio.',
 
         'skills.eyebrow': 'Competenze',
         'skills.title': 'Le tecnologie con cui lavoro',

@@ -40,7 +40,7 @@
         'about.hl2Title': 'Wirtschaftsinformatik',
         'about.hl2Text': 'Bachelorstudium am CEFET/RJ, Abschluss 2027.',
         'about.hl3Title': 'Portugiesisch, Englisch und Spanisch',
-        'about.hl3Text': 'Portugiesisch als Muttersprache; Englisch fortgeschritten in Lesen und Schreiben; Spanisch mittleres Niveau.',
+        'about.hl3Text': 'Portugiesisch als Muttersprache; Englisch fortgeschritten; Spanisch mittleres Niveau.',
 
         'skills.eyebrow': 'Kenntnisse',
         'skills.title': 'Technologien, mit denen ich arbeite',

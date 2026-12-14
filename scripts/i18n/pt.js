@@ -40,7 +40,7 @@
         'about.hl2Title': 'Sistemas de Informação',
         'about.hl2Text': 'Bacharelado no CEFET/RJ, conclusão em 2027.',
         'about.hl3Title': 'Inglês e espanhol',
-        'about.hl3Text': 'Inglês avançado em leitura e escrita; espanhol intermediário.',
+        'about.hl3Text': 'Inglês avançado; espanhol intermediário.',
 
         'skills.eyebrow': 'Habilidades',
         'skills.title': 'Tecnologias com que trabalho',
