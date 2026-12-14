@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
         mobileMenu.classList.toggle('hidden', !open);
         mobileBtn.classList.toggle('open', open);
         mobileBtn.setAttribute('aria-expanded', open);
-        mobileBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        mobileBtn.setAttribute('aria-label', window.i18n.t(open ? 'a11y.menuClose' : 'a11y.menuOpen'));
 
         spans[0].style.transform = open ? 'rotate(45deg) translateY(11px)' : '';
         spans[1].style.opacity = open ? '0' : '1';
@@ -26,6 +26,10 @@ document.addEventListener("DOMContentLoaded", function () {
             setMobileMenu(!mobileBtn.classList.contains('open'));
         });
     }
+
+    // ao trocar de idioma, atualiza o rótulo do botão e fecha o menu
+    document.addEventListener('languagechange', () => setMobileMenu(false));
+    setMobileMenu(false);
 
     // fecha o menu mobile ao escolher uma seção (a rolagem suave é feita pelo CSS)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {

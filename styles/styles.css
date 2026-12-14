@@ -465,3 +465,136 @@ img {
     transform: none;
   }
 }
+
+/* ===== Seletor de idioma (montado pelo scripts/i18n.js) ===== */
+.lang-flag {
+  width: 1.25rem;
+  line-height: 0.9375rem; /* proporção 4:3 da bandeira */
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+  flex-shrink: 0;
+}
+
+/* Desktop: botão + lista suspensa */
+.lang-menu {
+  position: relative;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid #d1d5db; /* gray-300 */
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: border-color 0.2s;
+}
+
+.lang-btn > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-btn:hover,
+.lang-btn:focus {
+  outline: none;
+  border-color: #9ca3af; /* gray-400 */
+}
+
+.dark .lang-btn {
+  border-color: #4b5563; /* gray-600 */
+}
+
+.dark .lang-btn:hover,
+.dark .lang-btn:focus {
+  border-color: #6b7280; /* gray-500 */
+}
+
+.lang-chevron {
+  font-size: 0.65rem;
+  opacity: 0.6;
+  transition: transform 0.2s;
+}
+
+.lang-btn[aria-expanded="true"] .lang-chevron {
+  transform: rotate(180deg);
+}
+
+.lang-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  min-width: 10rem;
+  padding: 0.35rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  border: 1px solid #e5e7eb; /* gray-200 */
+  box-shadow: 0 10px 25px rgb(0 0 0 / 0.1);
+  z-index: 50;
+}
+
+.dark .lang-list {
+  background: #1f2937; /* gray-800 */
+  border-color: #374151; /* gray-700 */
+}
+
+.lang-list [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-list [role="option"]:hover,
+.lang-list [role="option"]:focus {
+  background: #f3f4f6; /* gray-100 */
+}
+
+.dark .lang-list [role="option"]:hover,
+.dark .lang-list [role="option"]:focus {
+  background: #374151; /* gray-700 */
+}
+
+.lang-list [aria-selected="true"] {
+  font-weight: 700;
+}
+
+/* Mobile: bandeiras lado a lado dentro do menu */
+.lang-flags {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+}
+
+.lang-flag-btn {
+  display: inline-flex;
+  padding: 0.3rem;
+  border-radius: 0.4rem;
+  opacity: 0.55;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.lang-flag-btn .lang-flag {
+  width: 1.75rem;
+  line-height: 1.3125rem;
+}
+
+.lang-flag-btn[aria-pressed="true"],
+.lang-flag-btn:hover {
+  opacity: 1;
+}
+
+.lang-flag-btn[aria-pressed="true"] {
+  background: #e5e7eb; /* gray-200 */
+}
+
+.dark .lang-flag-btn[aria-pressed="true"] {
+  background: #374151; /* gray-700 */
+}

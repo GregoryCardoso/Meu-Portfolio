@@ -15,7 +15,7 @@ let triedSubmit = false;
 
 // Funções de validação
 function validateName(name) {
-    const regex = /^[A-Za-zÀ-ÖØ-öø-ÿ\s'-]+$/;
+    const regex = /^[\p{L}\p{M}\s'.-]+$/u; // letras de qualquer alfabeto (turco, árabe, acentos...)
     return regex.test(name.trim()) && name.trim().length > 0;
 }
 
@@ -93,7 +93,7 @@ form.addEventListener("submit", async (e) => {
 
     // evita envios duplicados enquanto espera a resposta
     submitBtn.disabled = true;
-    submitBtn.textContent = "Enviando...";
+    submitBtn.textContent = window.i18n.t("form.sending");
 
     try {
         const response = await fetch("https://formspree.io/f/xjkaoewd", {
@@ -122,13 +122,13 @@ form.addEventListener("submit", async (e) => {
             submitBtn.classList.remove("bg-gray-400", "cursor-not-allowed", "opacity-50");
             submitBtn.classList.add("bg-teal-600");
         } else {
-            alert("Não foi possível enviar a mensagem. Tente novamente mais tarde ou fale comigo pelo WhatsApp/LinkedIn.");
+            alert(window.i18n.t("form.failed"));
         }
     } catch (error) {
-        alert("Erro de rede. Tente novamente.");
+        alert(window.i18n.t("form.network"));
     } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Enviar";
+        submitBtn.textContent = window.i18n.t("form.submit");
     }
 });
 

@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versão-2.0.0-0d9488" alt="Versão 2.0.0">
+  <img src="https://img.shields.io/badge/versão-2.1.0-0d9488" alt="Versão 2.1.0">
   <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
@@ -45,6 +45,7 @@ Sou estudante de Sistemas de Informação no CEFET/RJ e vim do suporte de TI par
 
 ## Destaques técnicos
 
+- 🌍 **7 idiomas** (inglês, português, espanhol, francês, alemão, italiano e turco): inglês por padrão para novos visitantes, escolha salva no navegador e link direto com `?lang=pt`, `?lang=es` etc.; o botão de currículo baixa o PDF no idioma escolhido
 - 🌗 **Tema claro e escuro**, respeitando a preferência do sistema e aplicado antes da página aparecer (sem "piscar")
 - 📱 **Responsivo**, do celular ao desktop, com menu mobile
 - ✨ **Animações suaves ao rolar**, desativadas para quem prefere menos movimento (`prefers-reduced-motion`)
@@ -77,11 +78,14 @@ Depois, abra o `index.html` no navegador ou use a extensão **Live Server** do V
 ## Estrutura
 
 ```
-├── index.html             página única com todas as seções
-├── curriculo.pdf          currículo para download
+├── index.html             página única com todas as seções (texto base em inglês)
+├── curriculo.html/.pdf    currículo em português (o HTML é a fonte do PDF)
+├── curriculo-xx.html/.pdf currículo em en, es, fr, de, it e tr
 ├── styles/
 │   └── styles.css         estilos próprios (componentes, tema escuro, animações)
 ├── scripts/
+│   ├── i18n.js            troca de idioma (lê os atributos data-i18n do HTML)
+│   ├── i18n/              traduções: pt.js, es.js, fr.js, de.js, it.js, tr.js
 │   ├── main.js            menu, tema, destaque do menu, animações e rodapé
 │   └── form.js            validação e envio do formulário de contato
 └── images/
@@ -93,7 +97,12 @@ Depois, abra o `index.html` no navegador ou use a extensão **Live Server** do V
 
 1. Salve a captura de tela em `images/projetos/` (de preferência 1280×800).
 2. No `index.html`, copie um `<article class="project-card">` da seção **Projetos**.
-3. Troque a imagem, o título, a descrição, as tecnologias e os links.
+3. Troque a imagem, o título, a descrição, as tecnologias e os links (em inglês).
+4. Marque os textos com `data-i18n="chave"` e adicione a mesma chave, traduzida, em cada arquivo de `scripts/i18n/`.
+
+### Como atualizar os currículos
+
+Edite o `curriculo*.html` do idioma e gere o PDF de novo (Chrome: Imprimir > Salvar como PDF, A4, sem cabeçalhos e rodapés). Mantenha as 7 versões com o mesmo conteúdo.
 
 ## Deploy
 
@@ -101,6 +110,13 @@ O site está publicado na **Vercel** em [meuportifolio-beryl-chi.vercel.app](htt
 
 ## Histórico de versões
 
+- **2.1.0**: site e currículo em 7 idiomas
+  - 🌍 Site traduzido para inglês, português, espanhol, francês, alemão, italiano e turco; o inglês é o idioma padrão para novos visitantes
+  - 🏳️ Seletor de idioma com bandeiras: menu suspenso na navbar (com suporte a teclado) e bandeiras lado a lado no menu mobile
+  - 💾 Idioma escolhido salvo no navegador e link direto por idioma (`?lang=pt`, `?lang=tr` etc.), aplicado antes da página aparecer (sem "piscar")
+  - 📄 Currículo em PDF nos 7 idiomas, no mesmo formato compatível com ATS; o botão "Baixar currículo" entrega a versão do idioma escolhido
+  - ✉️ Formulário de contato com mensagens traduzidas e campo de nome que aceita letras de qualquer alfabeto (turco, árabe, acentos)
+  - 🔤 Título da aba, descrição, textos alternativos de imagens e rótulos de acessibilidade também traduzidos
 - **2.0.0**: visual repaginado; novas seções de Experiência e Contato; habilidades em grupos; cards de projeto com fotos; animações, Open Graph e correções de bugs (links, menu mobile, tema e formulário)
 - **1.0.x**: primeira versão, com sobre, habilidades, projetos, contato e tema escuro
 

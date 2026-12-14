@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Gregory Cardoso - Développeur Full Stack Junior</title>
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!--
+        Fonte do curriculo-fr.pdf (tradução de curriculo.html; mantenha os dois em dia), pensado para passar em sistemas de triagem (ATS):
+        uma coluna, seções com nomes padrão, texto selecionável e sem símbolos no lugar de palavras.
+        Para atualizar: edite este arquivo e gere o PDF de novo
+        (Chrome: Imprimir > Salvar como PDF, A4, sem cabeçalhos e rodapés).
+    -->
+    <style>
+        @page {
+            size: A4;
+            margin: 14mm 16mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', Arial, Helvetica, sans-serif;
+            font-size: 10pt;
+            line-height: 1.45;
+            color: #1f2937;
+            /* evita que "fi", "fl" etc. virem um único caractere e confundam o ATS */
+            font-variant-ligatures: none;
+            font-feature-settings: "liga" 0, "clig" 0;
+        }
+
+        @media screen {
+            body {
+                background: #e5e7eb;
+                padding: 24px 0;
+            }
+
+            .page {
+                width: 210mm;
+                margin: 0 auto;
+                padding: 14mm 16mm;
+                background: #fff;
+                box-shadow: 0 4px 24px rgb(0 0 0 / 0.12);
+            }
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        h1 {
+            font-size: 22pt;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .role {
+            font-size: 12pt;
+            font-weight: 600;
+            color: #0f766e;
+        }
+
+        .contact {
+            margin-top: 5pt;
+            font-size: 9.2pt;
+            color: #374151;
+        }
+
+        section {
+            margin-top: 12pt;
+        }
+
+        h2 {
+            font-size: 11pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #0f766e;
+            padding-bottom: 2pt;
+            margin-bottom: 6pt;
+            border-bottom: 1pt solid #0f766e;
+        }
+
+        h3 {
+            font-size: 10.5pt;
+            font-weight: 700;
+        }
+
+        .meta {
+            font-size: 9.4pt;
+            color: #4b5563;
+        }
+
+        .job {
+            break-inside: avoid;
+        }
+
+        .job + .job {
+            margin-top: 9pt;
+        }
+
+        p + p,
+        .job p.desc {
+            margin-top: 3pt;
+        }
+
+        ul {
+            margin-top: 3pt;
+            padding-left: 13pt;
+        }
+
+        li + li {
+            margin-top: 1.5pt;
+        }
+
+        .skills p + p {
+            margin-top: 2pt;
+        }
+        /* idiomas com texto mais longo: um pouco mais compacto para caber em 2 páginas */
+        body { font-size: 9.6pt; line-height: 1.4; }
+        section { margin-top: 10pt; }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <h1>Gregory Cardoso</h1>
+        <p class="role">Développeur Full Stack Junior</p>
+        <p class="contact">
+            Nova Friburgo, RJ, Brésil | Téléphone/WhatsApp : +55 21 96746-9138 | E-mail : asgncardoso@gmail.com<br>
+            LinkedIn: linkedin.com/in/gregoryqueirozcardoso | GitHub: github.com/GregoryCardoso<br>
+            Portfolio: meuportifolio-beryl-chi.vercel.app
+        </p>
+
+        <section>
+            <h2>Profil professionnel</h2>
+            <p>
+                Développeur Full Stack Junior et étudiant en Systèmes d'information au CEFET/RJ (Brésil), avec une
+                expérience en support informatique, analyse de données et développement web et desktop. Je développe
+                des applications avec JavaScript, TypeScript, Node.js, Express, Next.js et des bases de données SQL,
+                avec des tests automatisés (Vitest). En tant qu'analyste informatique, j'ai produit des rapports de
+                gestion, systématisé des processus et implémenté des fonctionnalités dans un système interne. Je
+                recherche une opportunité en développement logiciel pour contribuer, apprendre et progresser.
+            </p>
+        </section>
+
+        <section class="skills">
+            <h2>Compétences techniques</h2>
+            <p><strong>Langages :</strong> JavaScript, TypeScript, Java, Python, PHP, HTML, CSS, SQL</p>
+            <p><strong>Frontend :</strong> Next.js, Tailwind CSS, design responsive</p>
+            <p><strong>Backend :</strong> Node.js, Express, API REST</p>
+            <p><strong>Bases de données :</strong> MySQL, PostgreSQL, SQLite, MongoDB, Redis</p>
+            <p><strong>Infrastructure :</strong> Linux, Docker, Azure, réseaux, Vercel</p>
+            <p><strong>Outils :</strong> Git, GitHub, Electron, Firebase, Vitest, SharePoint, Excel</p>
+        </section>
+
+        <section>
+            <h2>Expérience professionnelle</h2>
+
+            <div class="job">
+                <h3>Développeur et technicien informatique (freelance)</h3>
+                <p class="meta">Indépendant | 04/2022 - Aujourd'hui</p>
+                <ul>
+                    <li>Développement de systèmes internes, création et maintenance de sites web.</li>
+                    <li>Maintenance et formatage d'ordinateurs et d'imprimantes, et maintenance de réseaux.</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <h3>Analyste informatique junior</h3>
+                <p class="meta">SM4 Indústria e Comércio de Laticínios (entreprise laitière) | Hybride | 10/2024 - 04/2025</p>
+                <p class="desc">Rôle entre informatique, données et gestion dans une entreprise manquant d'information :
+                    retards récurrents dans la production et les livraisons, données désorganisées dans le système et impayés.</p>
+                <ul>
+                    <li>Production de rapports de gestion et d'analyses de données pour appuyer les décisions de la direction.</li>
+                    <li>Systématisation de la gestion des matières premières, qui dépendait auparavant de la mémoire du
+                        responsable et ne détectait les manques qu'au moment de produire.</li>
+                    <li>Implémentation de fonctionnalités dans le système interne et accompagnement des commerciaux dans son utilisation.</li>
+                    <li>Support informatique : ordinateurs, imprimantes et serveur local de l'entreprise.</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <h3>Jeune apprenti - Assistant administratif</h3>
+                <p class="meta">Hospital Serrano | Sur site | 10/2022 - 08/2023</p>
+                <p class="desc">Poste de confiance en tant qu'assistant et bras droit de la responsable de quatre
+                    services opérationnels de l'hôpital, avec l'autonomie de traiter les demandes du quotidien.</p>
+                <ul>
+                    <li>Demandes de devis, achats de matériel et de fournitures et gestion du stock pour éviter les
+                        ruptures dans les services.</li>
+                    <li>Appui à la gestion des équipes : congés, repos et résolution de problèmes.</li>
+                    <li>Administration de SharePoint et des tableurs de suivi du service, en gardant les informations
+                        organisées et accessibles.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projets</h2>
+
+            <div class="job">
+                <h3>Skins Manager - application desktop</h3>
+                <p class="meta">github.com/GregoryCardoso/skins-manager</p>
+                <p class="desc">Application de gestion d'un inventaire de skins CS2 : calcul du prix minimum sans perte
+                    par boutique (frais déduits), suivi du trade lock et du temps de rotation, profit réel et import de
+                    données via l'API CSFloat. Données locales, 42 devises et 13 langues, avec mise à jour automatique
+                    via GitHub Releases.</p>
+                <p class="desc"><strong>Technologies :</strong> Node.js, Express, SQLite, Next.js, TypeScript, Electron, Vitest</p>
+            </div>
+
+            <div class="job">
+                <h3>Trânsito Seguro - projet d'extension universitaire (CEFET/RJ)</h3>
+                <p class="meta">transitoseguro.vercel.app</p>
+                <p class="desc">Site de sensibilisation à la sécurité routière à Nova Friburgo, réalisé en binôme, avec
+                    des données réelles de la ville, des panneaux interactifs, un quiz et un guide des urgences.
+                    Présenté lors de la Semaine de l'extension de l'université, où la radio de la ville nous a invités
+                    à parler du projet.</p>
+                <p class="desc"><strong>Technologies :</strong> Astro, TypeScript, Tailwind CSS, Vitest</p>
+            </div>
+
+            <div class="job">
+                <h3>Portfolio personnel</h3>
+                <p class="meta">meuportifolio-beryl-chi.vercel.app</p>
+                <p class="desc">Site responsive en 7 langues avec thèmes clair et sombre, frise chronologique, projets
+                    et formulaire de contact avec validation.</p>
+                <p class="desc"><strong>Technologies :</strong> HTML, CSS, JavaScript, Tailwind CSS</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Formation</h2>
+            <div class="job">
+                <h3>Licence (Bachelor) en Systèmes d'information</h3>
+                <p class="meta">CEFET/RJ - Centre fédéral d'enseignement technologique Celso Suckow da Fonseca | 06/2021 - 2027 (en cours)</p>
+                <ul>
+                    <li>Configuration de machines virtuelles (VPS) sur Azure pour héberger des services sur l'intranet et sur Internet.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Distinctions</h2>
+            <div class="job">
+                <h3>1re place au hackathon Hackcafé (1re édition)</h3>
+                <p class="meta">Équipe CropTech</p>
+                <p class="desc">Plateforme qui met en relation des travailleurs agricoles qualifiés avec des exploitations
+                    et propose des formations, au service de l'emploi et de l'impact social en milieu rural.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Langues</h2>
+            <p><strong>Portugais :</strong> langue maternelle.</p>
+            <p><strong>Anglais :</strong> lecture et écriture avancées ; conversation intermédiaire.</p>
+            <p><strong>Espagnol :</strong> lecture et écriture intermédiaires ; conversation de base.</p>
+        </section>
+
+        <section>
+            <h2>Savoir-être</h2>
+            <p>Résolution de problèmes, communication, travail d'équipe, adaptabilité, souci du détail et gestion du temps.</p>
+        </section>
+
+        <section>
+            <h2>Autres expériences</h2>
+            <ul>
+                <li><strong>Chauffeur VTC</strong> | Uber et 99 | 02/2024 - 09/2024 | Note de 5 étoiles sur 99.</li>
+                <li><strong>Vendeur</strong> | Boulangerie (informel, week-ends) | 07/2022 - 12/2023 | Poste de
+                    confiance : ouverture et fermeture de la boutique et responsabilité de toute l'activité.</li>
+                <li><strong>Emballeur / Employé de rayon</strong> | Atacadão S.A. | 05/2021 - 06/2022 | Promu employé
+                    de rayon ; finaliste du recrutement interne pour chef de rayon.</li>
+            </ul>
+        </section>
+
+    </div>
+</body>
+
+</html>

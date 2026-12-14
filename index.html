@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gregory Cardoso - Desenvolvedor Full Stack</title>
-    <meta name="description"
-        content="Portfólio de Gregory Cardoso, desenvolvedor full stack júnior: projetos, experiência, habilidades e contato.">
+    <title data-i18n="meta.title">Gregory Cardoso - Full Stack Developer</title>
+    <meta name="description" data-i18n-attr="content:meta.description"
+        content="Portfolio of Gregory Cardoso, junior full stack developer: projects, experience, skills and contact.">
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='38' fill='white'%3EG%3C/text%3E%3C/svg%3E">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Gregory Cardoso - Desenvolvedor Full Stack">
-    <meta property="og:description" content="Projetos, experiência, habilidades e contato.">
+    <meta property="og:title" content="Gregory Cardoso - Full Stack Developer">
+    <meta property="og:description" content="Projects, experience, skills and contact.">
     <meta property="og:url" content="https://meuportifolio-beryl-chi.vercel.app/">
     <meta property="og:image" content="https://meuportifolio-beryl-chi.vercel.app/images/projetos/portfolio-light.png">
     <meta name="twitter:card" content="summary_large_image">
-    <!-- Aplica o tema antes de pintar a página (evita "piscar" claro no modo escuro) -->
+    <!-- Aplica tema e idioma antes de pintar a página (evita "piscar") -->
     <script>
         (function () {
             var html = document.documentElement;
@@ -23,8 +23,15 @@
             if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 html.classList.add('dark');
             }
+            // idioma: ?lang=xx na URL > escolha salva > inglês (padrão para novos visitantes)
+            var langs = ['en', 'pt', 'es', 'fr', 'de', 'it', 'tr'];
+            var lang = new URLSearchParams(location.search).get('lang') || localStorage.lang;
+            if (langs.indexOf(lang) > 0) html.classList.add('i18n-loading'); // esconde até traduzir
         })();
     </script>
+    <style>
+        html.i18n-loading body { visibility: hidden; }
+    </style>
 
     <!-- Fonte -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +54,7 @@
     <!-- CSS custom + ícones -->
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
 </head>
 
 <body class="bg-gray-100 text-gray-800 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-200">
@@ -61,16 +69,19 @@
                 Gregory<span class="text-gray-800 dark:text-gray-100">.dev</span>
             </a>
 
-            <!-- Desktop Links + Toggle -->
+            <!-- Desktop Links + Idioma + Toggle -->
             <div class="hidden md:flex items-center gap-7 text-sm font-medium">
-                <a href="#sobre" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Sobre</a>
-                <a href="#habilidades" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Habilidades</a>
-                <a href="#experiencia" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Experiência</a>
-                <a href="#projetos" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Projetos</a>
-                <a href="#contato" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Contato</a>
+                <a href="#sobre" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors" data-i18n="nav.about">About</a>
+                <a href="#habilidades" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors" data-i18n="nav.skills">Skills</a>
+                <a href="#experiencia" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors" data-i18n="nav.experience">Experience</a>
+                <a href="#projetos" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors" data-i18n="nav.projects">Projects</a>
+                <a href="#contato" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors" data-i18n="nav.contact">Contact</a>
+
+                <!-- Desktop Language Menu (montado pelo scripts/i18n.js) -->
+                <div class="lang-menu" data-lang-menu></div>
 
                 <!-- Desktop Theme Toggle -->
-                <button id="toggle-theme" aria-label="Alternar tema" type="button" class="relative w-16 h-9 flex items-center bg-gradient-to-r from-yellow-200 via-gray-300 to-blue-300
+                <button id="toggle-theme" aria-label="Toggle theme" data-i18n-attr="aria-label:a11y.theme" type="button" class="relative w-16 h-9 flex items-center bg-gradient-to-r from-yellow-200 via-gray-300 to-blue-300
                dark:from-gray-700 dark:via-gray-900 dark:to-indigo-900 rounded-full px-1 transition-colors duration-300
                focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 shadow-inner">
                     <span id="theme-switch" class="absolute left-1 top-1 w-7 h-7 flex items-center justify-center text-lg
@@ -82,7 +93,7 @@
 
             <!-- Mobile Theme Toggle + Hamburguer -->
             <div class="md:hidden flex items-center gap-4">
-                <button id="toggle-theme-mobile" aria-label="Alternar tema" type="button" class="relative w-14 h-8 flex items-center bg-gradient-to-r from-yellow-200 via-gray-300 to-blue-300
+                <button id="toggle-theme-mobile" aria-label="Toggle theme" data-i18n-attr="aria-label:a11y.theme" type="button" class="relative w-14 h-8 flex items-center bg-gradient-to-r from-yellow-200 via-gray-300 to-blue-300
                dark:from-gray-700 dark:via-gray-900 dark:to-indigo-900 rounded-full px-1 transition-colors duration-300
                focus:outline-none shadow-inner overflow-hidden">
                     <span id="theme-switch-mobile" class="absolute left-1 top-1 w-6 h-6 flex items-center justify-center text-sm
@@ -91,7 +102,7 @@
                     </span>
                 </button>
 
-                <button id="mobile-menu-button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"
+                <button id="mobile-menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
                     class="relative w-8 h-6 flex flex-col justify-between items-center focus:outline-none">
                     <span class="block w-full h-[3px] bg-gray-800 dark:bg-gray-100 rounded transition-all duration-300"></span>
                     <span class="block w-full h-[3px] bg-gray-800 dark:bg-gray-100 rounded transition-all duration-300"></span>
@@ -103,11 +114,13 @@
         <!-- Mobile Menu -->
         <div id="mobile-menu"
             class="hidden md:hidden mx-4 mb-4 flex flex-col text-center bg-white/95 dark:bg-gray-800/95 rounded-xl shadow-lg divide-y divide-gray-200 dark:divide-gray-700 overflow-hidden">
-            <a href="#sobre" class="py-3 font-medium hover:text-teal-600 dark:hover:text-teal-400">Sobre</a>
-            <a href="#habilidades" class="py-3 font-medium hover:text-teal-600 dark:hover:text-teal-400">Habilidades</a>
-            <a href="#experiencia" class="py-3 font-medium hover:text-teal-600 dark:hover:text-teal-400">Experiência</a>
-            <a href="#projetos" class="py-3 font-medium hover:text-teal-600 dark:hover:text-teal-400">Projetos</a>
-            <a href="#contato" class="py-3 font-medium hover:text-teal-600 dark:hover:text-teal-400">Contato</a>
+            <a href="#sobre" class="py-3 font-medium hover:text-teal-600 dark:hover:text-teal-400" data-i18n="nav.about">About</a>
+            <a href="#habilidades" class="py-3 font-medium hover:text-teal-600 dark:hover:text-teal-400" data-i18n="nav.skills">Skills</a>
+            <a href="#experiencia" class="py-3 font-medium hover:text-teal-600 dark:hover:text-teal-400" data-i18n="nav.experience">Experience</a>
+            <a href="#projetos" class="py-3 font-medium hover:text-teal-600 dark:hover:text-teal-400" data-i18n="nav.projects">Projects</a>
+            <a href="#contato" class="py-3 font-medium hover:text-teal-600 dark:hover:text-teal-400" data-i18n="nav.contact">Contact</a>
+            <!-- Mobile: bandeiras lado a lado (montadas pelo scripts/i18n.js) -->
+            <div class="lang-flags" data-lang-flags></div>
         </div>
     </nav>
 
@@ -121,32 +134,32 @@
                 <div class="flex-1 text-center md:text-left reveal">
                     <p class="inline-flex items-center gap-2 text-sm font-medium px-3 py-1 rounded-full bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300 mb-5">
                         <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-                        Aberto a oportunidades
+                        <span data-i18n="hero.badge">Open to opportunities</span>
                     </p>
                     <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
                         Gregory Cardoso
                     </h1>
-                    <p class="mt-3 text-xl md:text-2xl font-semibold text-teal-600 dark:text-teal-400">
-                        Desenvolvedor Full Stack Júnior
+                    <p class="mt-3 text-xl md:text-2xl font-semibold text-teal-600 dark:text-teal-400" data-i18n="hero.role">
+                        Junior Full Stack Developer
                     </p>
-                    <p class="mt-5 text-lg text-gray-600 dark:text-gray-300 max-w-xl mx-auto md:mx-0 leading-relaxed">
-                        Crio aplicações web e desktop de ponta a ponta, do banco de dados à interface,
-                        com foco em código limpo e em resolver problemas reais de quem usa.
+                    <p class="mt-5 text-lg text-gray-600 dark:text-gray-300 max-w-xl mx-auto md:mx-0 leading-relaxed" data-i18n="hero.intro">
+                        I build web and desktop applications end to end, from the database to the interface,
+                        with a focus on clean code and on solving real problems for the people who use them.
                     </p>
                     <p class="mt-4 text-sm text-gray-500 dark:text-gray-400 flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-1">
-                        <span><i class="fa-solid fa-location-dot mr-1.5 text-teal-600 dark:text-teal-400"></i>Nova Friburgo, RJ</span>
-                        <span><i class="fa-solid fa-graduation-cap mr-1.5 text-teal-600 dark:text-teal-400"></i>Sistemas de Informação, CEFET/RJ</span>
+                        <span><i class="fa-solid fa-location-dot mr-1.5 text-teal-600 dark:text-teal-400"></i><span data-i18n="hero.location">Nova Friburgo, RJ, Brazil</span></span>
+                        <span><i class="fa-solid fa-graduation-cap mr-1.5 text-teal-600 dark:text-teal-400"></i><span data-i18n="hero.degree">Information Systems, CEFET/RJ</span></span>
                     </p>
 
                     <!-- Botões -->
                     <div class="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-3">
                         <a href="#projetos"
-                            class="bg-teal-600 hover:bg-teal-500 text-white font-semibold py-3 px-6 rounded-lg shadow-sm transition">
-                            Ver projetos
+                            class="bg-teal-600 hover:bg-teal-500 text-white font-semibold py-3 px-6 rounded-lg shadow-sm transition" data-i18n="hero.ctaProjects">
+                            View projects
                         </a>
-                        <a href="curriculo.pdf" download
+                        <a href="curriculo-en.pdf" download="Gregory-Cardoso-Resume.pdf" data-i18n-attr="href:cv.href;download:cv.file"
                             class="border-2 border-teal-600 text-teal-700 dark:text-teal-300 dark:border-teal-500 hover:bg-teal-600 hover:text-white dark:hover:text-white font-semibold py-2.5 px-6 rounded-lg transition flex items-center gap-2">
-                            <i class="fa-solid fa-download"></i> Baixar currículo
+                            <i class="fa-solid fa-download"></i> <span data-i18n="hero.ctaCv">Download résumé</span>
                         </a>
                     </div>
 
@@ -171,7 +184,7 @@
                 <div class="reveal">
                     <div class="relative">
                         <div aria-hidden="true" class="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl border-2 border-teal-500"></div>
-                        <img src="images/gregory.jpg" alt="Foto de Gregory Cardoso"
+                        <img src="images/gregory.jpg" alt="Photo of Gregory Cardoso" data-i18n-attr="alt:hero.photoAlt"
                             class="relative w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 object-cover rounded-2xl shadow-xl">
                     </div>
                 </div>
@@ -182,23 +195,23 @@
         <section id="sobre" class="py-20 bg-white dark:bg-gray-800 transition-colors duration-200">
             <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-5 gap-12 items-start">
                 <div class="md:col-span-3 reveal">
-                    <p class="section-eyebrow">Sobre mim</p>
-                    <h2 class="section-title">Do suporte de TI ao desenvolvimento de software</h2>
+                    <p class="section-eyebrow" data-i18n="about.eyebrow">About me</p>
+                    <h2 class="section-title" data-i18n="about.title">From IT support to software development</h2>
                     <div class="mt-6 space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
-                        <p>
-                            Sou desenvolvedor full stack júnior e estudante de Sistemas de Informação no CEFET/RJ.
-                            Comecei no suporte de TI, cuidando de computadores, redes e servidores, e foi ali que
-                            aprendi o valor de um sistema que simplesmente funciona.
+                        <p data-i18n="about.p1">
+                            I'm a junior full stack developer and an Information Systems student at CEFET/RJ.
+                            I started in IT support, looking after computers, networks and servers, and that's where
+                            I learned the value of a system that simply works.
                         </p>
-                        <p>
-                            Como analista de TI, gerei relatórios e análises para a gestão, sistematizei processos
-                            e implementei funcionalidades no sistema interno da empresa. Desde então meu foco é o desenvolvimento, e meu projeto mais completo é o
+                        <p data-i18n="about.p2">
+                            As an IT analyst, I produced reports and analyses for management, systematized processes
+                            and implemented features in the company's internal system. Since then my focus has been development, and my most complete project is
                             <a href="#projetos" class="text-teal-600 dark:text-teal-400 font-medium hover:underline">Skins Manager</a>,
-                            um app desktop feito com Node.js, Next.js e Electron.
+                            a desktop app built with Node.js, Next.js and Electron.
                         </p>
-                        <p>
-                            Gosto de entender como as coisas funcionam por dentro e procuro uma equipe onde eu possa
-                            contribuir, aprender e crescer.
+                        <p data-i18n="about.p3">
+                            I like understanding how things work under the hood, and I'm looking for a team where I can
+                            contribute, learn and grow.
                         </p>
                     </div>
                 </div>
@@ -208,22 +221,22 @@
                     <li class="flex gap-4 p-5 rounded-xl bg-gray-100 dark:bg-gray-900">
                         <i class="fa-solid fa-trophy text-2xl text-teal-600 dark:text-teal-400 mt-1"></i>
                         <div>
-                            <p class="font-semibold">1º lugar no Hackcafé</p>
-                            <p class="text-sm text-gray-600 dark:text-gray-400">Hackathon vencido com a equipe CropTech.</p>
+                            <p class="font-semibold" data-i18n="about.hl1Title">1st place at Hackcafé</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="about.hl1Text">Hackathon won with the CropTech team.</p>
                         </div>
                     </li>
                     <li class="flex gap-4 p-5 rounded-xl bg-gray-100 dark:bg-gray-900">
                         <i class="fa-solid fa-graduation-cap text-2xl text-teal-600 dark:text-teal-400 mt-1"></i>
                         <div>
-                            <p class="font-semibold">Sistemas de Informação</p>
-                            <p class="text-sm text-gray-600 dark:text-gray-400">Bacharelado no CEFET/RJ, conclusão em 2027.</p>
+                            <p class="font-semibold" data-i18n="about.hl2Title">Information Systems</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="about.hl2Text">Bachelor's degree at CEFET/RJ, graduating in 2027.</p>
                         </div>
                     </li>
                     <li class="flex gap-4 p-5 rounded-xl bg-gray-100 dark:bg-gray-900">
                         <i class="fa-solid fa-language text-2xl text-teal-600 dark:text-teal-400 mt-1"></i>
                         <div>
-                            <p class="font-semibold">Inglês e espanhol</p>
-                            <p class="text-sm text-gray-600 dark:text-gray-400">Inglês avançado em leitura e escrita; espanhol intermediário.</p>
+                            <p class="font-semibold" data-i18n="about.hl3Title">Portuguese, English and Spanish</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="about.hl3Text">Native Portuguese; advanced English reading and writing; intermediate Spanish.</p>
                         </div>
                     </li>
                 </ul>
@@ -234,8 +247,8 @@
         <section id="habilidades" class="py-20 transition-colors duration-200">
             <div class="max-w-6xl mx-auto px-6">
                 <div class="text-center reveal">
-                    <p class="section-eyebrow">Habilidades</p>
-                    <h2 class="section-title">Tecnologias com que trabalho</h2>
+                    <p class="section-eyebrow" data-i18n="skills.eyebrow">Skills</p>
+                    <h2 class="section-title" data-i18n="skills.title">Technologies I work with</h2>
                 </div>
 
                 <!-- Hard skills -->
@@ -264,7 +277,7 @@
                     </div>
 
                     <div class="skill-group reveal">
-                        <h3 class="skill-group-title"><i class="fa-solid fa-database"></i> Bancos de dados</h3>
+                        <h3 class="skill-group-title"><i class="fa-solid fa-database"></i> <span data-i18n="skills.databases">Databases</span></h3>
                         <ul class="skill-list">
                             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" class="w-5 h-5">MySQL</li>
                             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" class="w-5 h-5">PostgreSQL</li>
@@ -275,18 +288,18 @@
                     </div>
 
                     <div class="skill-group reveal">
-                        <h3 class="skill-group-title"><i class="fa-solid fa-network-wired"></i> Infraestrutura</h3>
+                        <h3 class="skill-group-title"><i class="fa-solid fa-network-wired"></i> <span data-i18n="skills.infra">Infrastructure</span></h3>
                         <ul class="skill-list">
                             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="" class="w-5 h-5">Linux</li>
                             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" class="w-5 h-5">Docker</li>
                             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="" class="w-5 h-5">Azure</li>
-                            <li><i class="fa-solid fa-network-wired"></i>Redes</li>
+                            <li><i class="fa-solid fa-network-wired"></i><span data-i18n="skills.networking">Networking</span></li>
                             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" alt="" class="w-5 h-5 dark:invert">Vercel</li>
                         </ul>
                     </div>
 
                     <div class="skill-group reveal">
-                        <h3 class="skill-group-title"><i class="fa-solid fa-screwdriver-wrench"></i> Ferramentas</h3>
+                        <h3 class="skill-group-title"><i class="fa-solid fa-screwdriver-wrench"></i> <span data-i18n="skills.tools">Tools</span></h3>
                         <ul class="skill-list">
                             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" class="w-5 h-5">Git</li>
                             <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" class="w-5 h-5 dark:invert">GitHub</li>
@@ -298,37 +311,37 @@
                 </div>
 
                 <!-- Soft skills -->
-                <h3 class="mt-16 text-center text-xl font-bold reveal">Como eu trabalho</h3>
+                <h3 class="mt-16 text-center text-xl font-bold reveal" data-i18n="soft.title">How I work</h3>
                 <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div class="soft-card reveal">
                         <i class="fa-solid fa-puzzle-piece"></i>
-                        <h4>Resolução de problemas</h4>
-                        <p>Vim do suporte de TI: antes de corrigir, investigo a causa para o problema não voltar.</p>
+                        <h4 data-i18n="soft.1t">Problem solving</h4>
+                        <p data-i18n="soft.1p">I come from IT support: before fixing something, I look for the root cause so the problem doesn't come back.</p>
                     </div>
                     <div class="soft-card reveal">
                         <i class="fa-solid fa-comments"></i>
-                        <h4>Comunicação</h4>
-                        <p>Explico assuntos técnicos em linguagem simples, algo que pratiquei dando suporte a equipes de outras áreas.</p>
+                        <h4 data-i18n="soft.2t">Communication</h4>
+                        <p data-i18n="soft.2p">I explain technical topics in plain language, something I practiced while supporting teams from other areas.</p>
                     </div>
                     <div class="soft-card reveal">
                         <i class="fa-solid fa-people-group"></i>
-                        <h4>Trabalho em equipe</h4>
-                        <p>Venci o Hackcafé com a equipe CropTech, dividindo tarefas e decidindo junto com prazo curto.</p>
+                        <h4 data-i18n="soft.3t">Teamwork</h4>
+                        <p data-i18n="soft.3p">I won Hackcafé with the CropTech team, splitting tasks and making decisions together on a tight deadline.</p>
                     </div>
                     <div class="soft-card reveal">
                         <i class="fa-solid fa-arrows-rotate"></i>
-                        <h4>Adaptabilidade</h4>
-                        <p>Fiz a transição do administrativo e do suporte para o desenvolvimento, aprendendo novas stacks pelo caminho.</p>
+                        <h4 data-i18n="soft.4t">Adaptability</h4>
+                        <p data-i18n="soft.4p">I moved from administrative work and support into development, learning new stacks along the way.</p>
                     </div>
                     <div class="soft-card reveal">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <h4>Atenção aos detalhes</h4>
-                        <p>Cuido de casos de borda e da consistência dos dados, como guardar valores em centavos inteiros no Skins Manager.</p>
+                        <h4 data-i18n="soft.5t">Attention to detail</h4>
+                        <p data-i18n="soft.5p">I take care of edge cases and data consistency, such as storing amounts as integer cents in Skins Manager.</p>
                     </div>
                     <div class="soft-card reveal">
                         <i class="fa-solid fa-clock"></i>
-                        <h4>Gestão de tempo</h4>
-                        <p>Concilio faculdade, trabalhos freelance e projetos próprios com prioridades claras.</p>
+                        <h4 data-i18n="soft.6t">Time management</h4>
+                        <p data-i18n="soft.6p">I balance university, freelance work and personal projects with clear priorities.</p>
                     </div>
                 </div>
             </div>
@@ -338,133 +351,132 @@
         <section id="experiencia" class="py-20 bg-white dark:bg-gray-800 transition-colors duration-200">
             <div class="max-w-4xl mx-auto px-6">
                 <div class="text-center reveal">
-                    <p class="section-eyebrow">Trajetória</p>
-                    <h2 class="section-title">Experiência e formação</h2>
+                    <p class="section-eyebrow" data-i18n="exp.eyebrow">Journey</p>
+                    <h2 class="section-title" data-i18n="exp.title">Experience and education</h2>
                 </div>
 
                 <ol class="mt-12 relative border-l-2 border-teal-200 dark:border-teal-900 ml-3 space-y-10">
 
                     <li class="timeline-item reveal">
                         <span class="timeline-dot"></span>
-                        <p class="timeline-date">Abr/2022 – atual · Freelancer</p>
-                        <h3 class="timeline-title">Desenvolvimento e suporte de TI</h3>
-                        <p class="timeline-place">Autônomo</p>
-                        <p class="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">
-                            Resolvo as demandas de tecnologia que aparecem, do desenvolvimento de sistemas à
-                            manutenção de equipamentos.
+                        <p class="timeline-date" data-i18n="exp.1date">Apr 2022 – present · Freelance</p>
+                        <h3 class="timeline-title" data-i18n="exp.1title">Development and IT support</h3>
+                        <p class="timeline-place" data-i18n="exp.1place">Self-employed</p>
+                        <p class="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="exp.1desc">
+                            I handle the technology needs that come up, from building systems to maintaining equipment.
                         </p>
                         <ul class="timeline-list">
-                            <li>Desenvolvimento de sistemas internos e criação e manutenção de sites.</li>
-                            <li>Manutenção e formatação de computadores e impressoras e manutenção de redes.</li>
+                            <li data-i18n="exp.1li1">Development of internal systems and creation and maintenance of websites.</li>
+                            <li data-i18n="exp.1li2">Maintenance and setup of computers and printers, and network maintenance.</li>
                         </ul>
                     </li>
 
                     <li class="timeline-item reveal">
                         <span class="timeline-dot"></span>
-                        <p class="timeline-date">Out/2024 – Abr/2025 · Híbrido</p>
-                        <h3 class="timeline-title">Analista de TI Júnior</h3>
+                        <p class="timeline-date" data-i18n="exp.2date">Oct 2024 – Apr 2025 · Hybrid</p>
+                        <h3 class="timeline-title" data-i18n="exp.2title">Junior IT Analyst</h3>
                         <p class="timeline-place">SM4 Indústria e Comércio de Laticínios</p>
-                        <p class="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">
-                            Atuação ampla entre TI, dados e gestão em uma empresa que sofria com falta de informação:
-                            atrasos recorrentes na produção e nas entregas, dados desorganizados no sistema e inadimplência.
+                        <p class="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="exp.2desc">
+                            A broad role across IT, data and management at a dairy company that suffered from a lack of information:
+                            recurring delays in production and deliveries, disorganized data in the system, and unpaid accounts.
                         </p>
                         <ul class="timeline-list">
-                            <li>Gerava relatórios gerenciais e análises de dados para que a administração tivesse a
-                                informação certa a tempo de decidir.</li>
-                            <li>Sistematizei a gestão de insumos da produção, que antes dependia só da memória do
-                                responsável e só descobria a falta de material na hora de produzir.</li>
-                            <li>Implementei funcionalidades no sistema interno e dei suporte aos vendedores no uso dele.</li>
-                            <li>Cuidei do suporte de TI: computadores, impressoras e o servidor local da empresa.</li>
+                            <li data-i18n="exp.2li1">Produced management reports and data analyses so the administration had the right
+                                information in time to make decisions.</li>
+                            <li data-i18n="exp.2li2">Systematized the management of production supplies, which used to depend only on the
+                                memory of the person in charge and only found missing materials at production time.</li>
+                            <li data-i18n="exp.2li3">Implemented features in the internal system and supported the sales team in using it.</li>
+                            <li data-i18n="exp.2li4">Handled IT support: computers, printers and the company's local server.</li>
                         </ul>
                     </li>
 
                     <li class="timeline-item reveal">
                         <span class="timeline-dot"></span>
-                        <p class="timeline-date">Out/2022 – Ago/2023 · Presencial</p>
-                        <h3 class="timeline-title">Jovem Aprendiz – Auxiliar Administrativo</h3>
+                        <p class="timeline-date" data-i18n="exp.3date">Oct 2022 – Aug 2023 · On-site</p>
+                        <h3 class="timeline-title" data-i18n="exp.3title">Young Apprentice – Administrative Assistant</h3>
                         <p class="timeline-place">Hospital Serrano</p>
-                        <p class="mt-2"><span class="tag"><i class="fa-solid fa-key mr-1"></i>Cargo de confiança</span></p>
-                        <p class="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">
-                            Assistente e braço direito da responsável por quatro setores operacionais do hospital.
-                            A gestão era dela, mas na prática eu participava de tudo, com autonomia para resolver as
-                            demandas do dia a dia e mantendo-a a par de tudo o que era feito.
+                        <p class="mt-2"><span class="tag"><i class="fa-solid fa-key mr-1"></i><span data-i18n="tag.trust">Position of trust</span></span></p>
+                        <p class="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="exp.3desc">
+                            Assistant and right hand to the manager of four operational departments of the hospital.
+                            She was in charge, but in practice I took part in everything, with autonomy to handle
+                            day-to-day matters while keeping her informed of everything that was done.
                         </p>
                         <ul class="timeline-list">
-                            <li>Fazia cotações e compras de materiais e insumos e controlava o estoque para que nenhum
-                                setor ficasse sem material.</li>
-                            <li>Apoiava a gestão das equipes: férias, folgas e resolução de problemas, levando a ela
-                                os casos mais críticos.</li>
-                            <li>Administrava o SharePoint e as planilhas de controle, mantendo as informações do setor
-                                organizadas e acessíveis.</li>                        </ul>
+                            <li data-i18n="exp.3li1">Requested quotes, purchased materials and supplies, and controlled inventory so that no
+                                department ran out of material.</li>
+                            <li data-i18n="exp.3li2">Supported team management: vacations, days off and problem solving, bringing
+                                the most critical cases to her.</li>
+                            <li data-i18n="exp.3li3">Managed SharePoint and the control spreadsheets, keeping the department's information
+                                organized and accessible.</li>
+                        </ul>
                     </li>
 
                     <li class="timeline-item reveal">
                         <span class="timeline-dot timeline-dot-alt"><i class="fa-solid fa-graduation-cap"></i></span>
-                        <p class="timeline-date">2021 – 2027 · Cursando</p>
-                        <h3 class="timeline-title">Bacharelado em Sistemas de Informação</h3>
+                        <p class="timeline-date" data-i18n="edu.date">2021 – 2027 · In progress</p>
+                        <h3 class="timeline-title" data-i18n="edu.title">Bachelor's in Information Systems</h3>
                         <p class="timeline-place">CEFET/RJ – Centro Federal de Educação Tecnológica Celso Suckow da Fonseca</p>
                         <ul class="timeline-list">
-                            <li>No curso, configurei máquinas virtuais (VPS) na Azure para hospedar serviços na intranet e
-                                na internet.</li>
+                            <li data-i18n="edu.li1">In the program, I configured virtual machines (VPS) on Azure to host services on the intranet
+                                and the internet.</li>
                         </ul>
                     </li>
 
                     <li class="timeline-item reveal">
                         <span class="timeline-dot timeline-dot-alt"><i class="fa-solid fa-trophy"></i></span>
-                        <p class="timeline-date">Premiação</p>
-                        <h3 class="timeline-title">1º lugar no Hackcafé (1ª edição)</h3>
-                        <p class="timeline-place">Equipe CropTech</p>
+                        <p class="timeline-date" data-i18n="award.date">Award</p>
+                        <h3 class="timeline-title" data-i18n="award.title">1st place at Hackcafé (1st edition)</h3>
+                        <p class="timeline-place" data-i18n="award.place">CropTech team</p>
                         <ul class="timeline-list">
-                            <li>Plataforma que conecta trabalhadores rurais qualificados a fazendas e oferece cursos de capacitação,
-                                promovendo empregabilidade e impacto social no campo.</li>
+                            <li data-i18n="award.li1">A platform that connects skilled rural workers with farms and offers training courses,
+                                promoting employability and social impact in the countryside.</li>
                         </ul>
                     </li>
                 </ol>
 
                 <!-- Outras experiências (fora da área de TI) -->
                 <div class="mt-14 reveal">
-                    <h3 class="text-lg font-bold">Outras experiências</h3>
-                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Trabalhos fora da área de tecnologia que
-                        me ensinaram responsabilidade, ritmo e atendimento ao público.</p>
+                    <h3 class="text-lg font-bold" data-i18n="other.title">Other experience</h3>
+                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400" data-i18n="other.text">Jobs outside of technology that
+                        taught me responsibility, pace and customer service.</p>
 
                     <div class="mt-6 grid sm:grid-cols-2 gap-4">
                         <div class="other-xp">
                             <i class="fa-solid fa-car"></i>
                             <div>
-                                <p class="other-xp-date">Fev/2024 – Set/2024 · Autônomo</p>
-                                <h4 class="other-xp-title">Motorista de aplicativo</h4>
-                                <p class="other-xp-place">Uber e 99</p>
-                                <p class="mt-2"><span class="tag"><i class="fa-solid fa-star mr-1"></i>Nota 5 estrelas na 99</span></p>
-                                <p class="other-xp-text">Transporte de passageiros com foco em pontualidade, segurança e
-                                    cordialidade.</p>
+                                <p class="other-xp-date" data-i18n="other.1date">Feb 2024 – Sep 2024 · Self-employed</p>
+                                <h4 class="other-xp-title" data-i18n="other.1title">Ride-hailing driver</h4>
+                                <p class="other-xp-place" data-i18n="other.1place">Uber and 99</p>
+                                <p class="mt-2"><span class="tag"><i class="fa-solid fa-star mr-1"></i><span data-i18n="other.1tag">5-star rating on 99</span></span></p>
+                                <p class="other-xp-text" data-i18n="other.1text">Passenger transport with a focus on punctuality, safety and
+                                    courtesy.</p>
                             </div>
                         </div>
                         <div class="other-xp">
                             <i class="fa-solid fa-bread-slice"></i>
                             <div>
-                                <p class="other-xp-date">Jul/2022 – Dez/2023 · Fins de semana</p>
-                                <h4 class="other-xp-title">Atendente</h4>
-                                <p class="other-xp-place">Padaria (informal)</p>
-                                <p class="mt-2"><span class="tag"><i class="fa-solid fa-key mr-1"></i>Cargo de confiança</span></p>
-                                <p class="other-xp-text">Peça fundamental da loja nos fins de semana: eu abria e fechava
-                                    sozinho e cuidava de toda a operação, do atendimento aos clientes ao recebimento de
-                                    mercadorias, reposição, vitrines e apoio na produção. Resolvia os imprevistos por conta
-                                    própria e, em todo o período, nunca houve problemas nem faltou nada na loja.</p>
+                                <p class="other-xp-date" data-i18n="other.2date">Jul 2022 – Dec 2023 · Weekends</p>
+                                <h4 class="other-xp-title" data-i18n="other.2title">Shop assistant</h4>
+                                <p class="other-xp-place" data-i18n="other.2place">Bakery (informal)</p>
+                                <p class="mt-2"><span class="tag"><i class="fa-solid fa-key mr-1"></i><span data-i18n="tag.trust">Position of trust</span></span></p>
+                                <p class="other-xp-text" data-i18n="other.2text">A key person at the shop on weekends: I opened and closed
+                                    it on my own and ran the whole operation, from serving customers to receiving goods,
+                                    restocking, display cases and helping with production. I handled unexpected issues on my
+                                    own and, throughout the whole period, there were never any problems or shortages at the shop.</p>
                             </div>
                         </div>
                         <div class="other-xp">
                             <i class="fa-solid fa-cart-shopping"></i>
                             <div>
-                                <p class="other-xp-date">Mai/2021 – Jun/2022</p>
-                                <h4 class="other-xp-title">Empacotador → Repositor</h4>
+                                <p class="other-xp-date" data-i18n="other.3date">May 2021 – Jun 2022</p>
+                                <h4 class="other-xp-title" data-i18n="other.3title">Bagger → Stock clerk</h4>
                                 <p class="other-xp-place">Atacadão S.A.</p>
-                                <p class="mt-2"><span class="tag"><i class="fa-solid fa-medal mr-1"></i>Finalista para líder de setor</span></p>
-                                <p class="other-xp-text">Entrei como empacotador e logo fui promovido a repositor de loja;
-                                    nos últimos 4 meses, atuei como repositor de frios. Repunha mercadorias, separava
-                                    pedidos de clientes B2B, fazia a auditoria de preços
-                                    antes da abertura da loja e ajudava a organizar o estoque. Aos 19 anos, cheguei à
-                                    etapa final do processo seletivo interno para líder de setor e comecei a aprender a
-                                    operar empilhadeira.</p>
+                                <p class="mt-2"><span class="tag"><i class="fa-solid fa-medal mr-1"></i><span data-i18n="other.3tag">Finalist for department lead</span></span></p>
+                                <p class="other-xp-text" data-i18n="other.3text">I started as a bagger and was soon promoted to stock clerk;
+                                    in my last 4 months, I worked in the cold cuts section. I restocked goods, picked
+                                    B2B customer orders, audited prices before the store opened and helped organize the
+                                    warehouse. At 19, I reached the final stage of the internal selection process for
+                                    department lead and started learning to operate a forklift.</p>
                             </div>
                         </div>
                     </div>
@@ -475,30 +487,30 @@
         <!-- PROJETOS -->
         <section id="projetos" class="py-20 transition-colors duration-200">
             <div class="text-center px-6 reveal">
-                <p class="section-eyebrow">Projetos</p>
-                <h2 class="section-title">O que eu construí</h2>
+                <p class="section-eyebrow" data-i18n="proj.eyebrow">Projects</p>
+                <h2 class="section-title" data-i18n="proj.title">What I've built</h2>
             </div>
 
             <div class="project-grid mt-12 max-w-6xl mx-auto px-6">
 
                 <!-- Card: Skins Manager -->
                 <article class="project-card reveal">
-                    <img src="images/projetos/skins-manager-light.png" alt="Tela de inventário do Skins Manager"
+                    <img src="images/projetos/skins-manager-light.png" alt="Skins Manager inventory screen" data-i18n-attr="alt:p1.alt"
                         loading="lazy" class="w-full aspect-[16/10] object-cover object-top dark:hidden">
-                    <img src="images/projetos/skins-manager-dark.png" alt="Tela de inventário do Skins Manager"
+                    <img src="images/projetos/skins-manager-dark.png" alt="Skins Manager inventory screen" data-i18n-attr="alt:p1.alt"
                         loading="lazy" class="w-full aspect-[16/10] object-cover object-top hidden dark:block">
                     <div class="p-6 flex flex-col flex-1 border-t border-gray-200 dark:border-gray-700">
                         <h3 class="font-bold text-xl mb-2">Skins Manager <span
                                 class="text-teal-600 dark:text-teal-400 text-sm font-normal">v2.1.0</span></h3>
-                        <p class="text-gray-600 dark:text-gray-300 mb-3">App desktop para gerenciar inventário de
-                            skins de CS2 como um trader: custo, preço mínimo sem prejuízo e lucro real por loja.</p>
+                        <p class="text-gray-600 dark:text-gray-300 mb-3" data-i18n="p1.desc">Desktop app to manage a CS2 skin
+                            inventory like a trader: cost, break-even minimum price and real profit per store.</p>
                         <ul class="list-disc pl-5 text-gray-600 dark:text-gray-300 mb-4 text-sm space-y-1">
-                            <li>Preço de equilíbrio por loja, já descontando as taxas</li>
-                            <li>Controle de trade lock e tempo de giro dos itens</li>
-                            <li>Lucro real, saldos e importação via API do CSFloat</li>
-                            <li>Dados 100% locais, 42 moedas e 13 idiomas</li>
+                            <li data-i18n="p1.li1">Break-even price per store, with fees already deducted</li>
+                            <li data-i18n="p1.li2">Trade lock tracking and item turnover time</li>
+                            <li data-i18n="p1.li3">Real profit, balances and import via the CSFloat API</li>
+                            <li data-i18n="p1.li4">100% local data, 42 currencies and 13 languages</li>
                         </ul>
-                        <ul class="flex flex-wrap gap-2 mb-5" aria-label="Tecnologias utilizadas">
+                        <ul class="flex flex-wrap gap-2 mb-5" aria-label="Technologies used" data-i18n-attr="aria-label:a11y.techs">
                             <li class="tag">Node.js</li>
                             <li class="tag">Express</li>
                             <li class="tag">SQLite</li>
@@ -509,32 +521,32 @@
                         </ul>
                         <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
                             <a href="https://github.com/GregoryCardoso/skins-manager" target="_blank" rel="noopener"
-                                class="project-link"><i class="fa-brands fa-github"></i> Código</a>
+                                class="project-link"><i class="fa-brands fa-github"></i> <span data-i18n="link.code">Code</span></a>
                             <a href="https://github.com/GregoryCardoso/skins-manager/releases/latest" target="_blank" rel="noopener"
-                                class="project-link"><i class="fa-solid fa-download"></i> Baixar para Windows</a>
+                                class="project-link"><i class="fa-solid fa-download"></i> <span data-i18n="p1.download">Download for Windows</span></a>
                         </div>
                     </div>
                 </article>
 
                 <!-- Card: Trânsito Seguro -->
                 <article class="project-card reveal">
-                    <img src="images/projetos/transito-seguro.png" alt="Página inicial do site Trânsito Seguro Nova Friburgo"
+                    <img src="images/projetos/transito-seguro.png" alt="Home page of the Trânsito Seguro Nova Friburgo website" data-i18n-attr="alt:p2.alt"
                         loading="lazy" class="w-full aspect-[16/10] object-cover object-top">
                     <div class="p-6 flex flex-col flex-1 border-t border-gray-200 dark:border-gray-700">
                         <h3 class="font-bold text-xl mb-2">Trânsito Seguro <span
                                 class="text-teal-600 dark:text-teal-400 text-sm font-normal">2025</span></h3>
-                        <p class="mb-3"><span class="tag"><i class="fa-solid fa-people-group mr-1"></i>Projeto de extensão · CEFET/RJ</span></p>
-                        <p class="text-gray-600 dark:text-gray-300 mb-3">Site de conscientização sobre segurança no
-                            trânsito em Nova Friburgo, feito em dupla com Lucas Lira. Apresentamos o projeto na
-                            Semana de Extensão da faculdade, e a rádio da cidade, que participava do evento, nos
-                            convidou para falar sobre ele no ar.</p>
+                        <p class="mb-3"><span class="tag"><i class="fa-solid fa-people-group mr-1"></i><span data-i18n="p2.tag">Extension project · CEFET/RJ</span></span></p>
+                        <p class="text-gray-600 dark:text-gray-300 mb-3" data-i18n="p2.desc">A road safety awareness website for
+                            Nova Friburgo, built in a pair with Lucas Lira. We presented the project at the university's
+                            Extension Week, and the city's radio station, which was taking part in the event, invited us
+                            to talk about it on air.</p>
                         <ul class="list-disc pl-5 text-gray-600 dark:text-gray-300 mb-4 text-sm space-y-1">
-                            <li>Dados reais de ocorrências de trânsito na cidade</li>
-                            <li>Placas interativas e quiz com explicação a cada resposta</li>
-                            <li>Regras e multas do CTB e guia do que fazer em emergências</li>
-                            <li>Site estático, acessível e com testes automatizados</li>
+                            <li data-i18n="p2.li1">Real traffic incident data from the city</li>
+                            <li data-i18n="p2.li2">Interactive road signs and a quiz with an explanation for each answer</li>
+                            <li data-i18n="p2.li3">Rules and fines from the Brazilian Traffic Code and a guide for emergencies</li>
+                            <li data-i18n="p2.li4">Static, accessible site with automated tests</li>
                         </ul>
-                        <ul class="flex flex-wrap gap-2 mb-5" aria-label="Tecnologias utilizadas">
+                        <ul class="flex flex-wrap gap-2 mb-5" aria-label="Technologies used" data-i18n-attr="aria-label:a11y.techs">
                             <li class="tag">Astro</li>
                             <li class="tag">TypeScript</li>
                             <li class="tag">Tailwind CSS</li>
@@ -542,31 +554,31 @@
                         </ul>
                         <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
                             <a href="https://github.com/LucasLira11/transitoseguro" target="_blank" rel="noopener"
-                                class="project-link"><i class="fa-brands fa-github"></i> Código</a>
+                                class="project-link"><i class="fa-brands fa-github"></i> <span data-i18n="link.code">Code</span></a>
                             <a href="https://transitoseguro.vercel.app" target="_blank" rel="noopener"
-                                class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver site</a>
+                                class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="link.site">View site</span></a>
                         </div>
                     </div>
                 </article>
 
                 <!-- Card: Meu Portfólio -->
                 <article class="project-card reveal">
-                    <img src="images/projetos/portfolio-light.png" alt="Página inicial deste portfólio"
+                    <img src="images/projetos/portfolio-light.png" alt="Home page of this portfolio" data-i18n-attr="alt:p3.alt"
                         loading="lazy" class="w-full aspect-[16/10] object-cover object-top dark:hidden">
-                    <img src="images/projetos/portfolio-dark.png" alt="Página inicial deste portfólio"
+                    <img src="images/projetos/portfolio-dark.png" alt="Home page of this portfolio" data-i18n-attr="alt:p3.alt"
                         loading="lazy" class="w-full aspect-[16/10] object-cover object-top hidden dark:block">
                     <div class="p-6 flex flex-col flex-1 border-t border-gray-200 dark:border-gray-700">
-                        <h3 class="font-bold text-xl mb-2">Meu Portfólio <span
-                                class="text-teal-600 dark:text-teal-400 text-sm font-normal">v2.0.0</span></h3>
-                        <p class="text-gray-600 dark:text-gray-300 mb-3">Este site: meus projetos, experiência,
-                            habilidades e um canal direto de contato.</p>
+                        <h3 class="font-bold text-xl mb-2"><span data-i18n="p3.name">My Portfolio</span> <span
+                                class="text-teal-600 dark:text-teal-400 text-sm font-normal">v2.1.0</span></h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-3" data-i18n="p3.desc">This site: my projects, experience,
+                            skills and a direct contact channel.</p>
                         <ul class="list-disc pl-5 text-gray-600 dark:text-gray-300 mb-4 text-sm space-y-1">
-                            <li>Projetos com fotos e links para o código</li>
-                            <li>Linha do tempo de experiência e formação</li>
-                            <li>Design responsivo para mobile e desktop</li>
-                            <li>Dark mode e formulário de contato</li>
+                            <li data-i18n="p3.li1">Projects with screenshots and links to the code</li>
+                            <li data-i18n="p3.li2">Experience and education timeline</li>
+                            <li data-i18n="p3.li3">Responsive design for mobile and desktop</li>
+                            <li data-i18n="p3.li4">Dark mode, contact form and 7 languages</li>
                         </ul>
-                        <ul class="flex flex-wrap gap-2 mb-5" aria-label="Tecnologias utilizadas">
+                        <ul class="flex flex-wrap gap-2 mb-5" aria-label="Technologies used" data-i18n-attr="aria-label:a11y.techs">
                             <li class="tag">HTML</li>
                             <li class="tag">CSS</li>
                             <li class="tag">JavaScript</li>
@@ -574,20 +586,21 @@
                         </ul>
                         <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
                             <a href="https://github.com/GregoryCardoso/Meu-Portifolio" target="_blank" rel="noopener"
-                                class="project-link"><i class="fa-brands fa-github"></i> Código</a>
+                                class="project-link"><i class="fa-brands fa-github"></i> <span data-i18n="link.code">Code</span></a>
                             <a href="https://meuportifolio-beryl-chi.vercel.app" target="_blank" rel="noopener"
-                                class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver site</a>
+                                class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="link.site">View site</span></a>
                         </div>
                     </div>
                 </article>
 
-                <!-- Próximos projetos: copie um <article> acima e troque imagem, textos e links -->
+                <!-- Próximos projetos: copie um <article> acima, troque imagem, textos e links
+                     e crie as chaves data-i18n novas em scripts/i18n/*.js -->
 
             </div>
 
             <p class="mt-10 text-center reveal">
                 <a href="https://github.com/GregoryCardoso?tab=repositories" target="_blank" rel="noopener"
-                    class="project-link justify-center">Ver todos os repositórios no GitHub <i class="fa-solid fa-arrow-right"></i></a>
+                    class="project-link justify-center"><span data-i18n="proj.all">See all repositories on GitHub</span> <i class="fa-solid fa-arrow-right"></i></a>
             </p>
         </section>
 
@@ -596,11 +609,11 @@
             <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
 
                 <div class="reveal text-center md:text-left">
-                    <p class="section-eyebrow">Contato</p>
-                    <h2 class="section-title">Vamos conversar?</h2>
-                    <p class="mt-5 text-gray-600 dark:text-gray-300 leading-relaxed max-w-md mx-auto md:mx-0">
-                        Estou aberto a vagas de desenvolvimento e a projetos freelance. Mande uma mensagem pelo
-                        formulário ou fale comigo direto pelos canais abaixo.
+                    <p class="section-eyebrow" data-i18n="contact.eyebrow">Contact</p>
+                    <h2 class="section-title" data-i18n="contact.title">Let's talk?</h2>
+                    <p class="mt-5 text-gray-600 dark:text-gray-300 leading-relaxed max-w-md mx-auto md:mx-0" data-i18n="contact.text">
+                        I'm open to development positions and freelance projects. Send me a message through the
+                        form or reach me directly through the channels below.
                     </p>
                     <ul class="mt-8 space-y-4 inline-block text-left">
                         <li>
@@ -627,26 +640,26 @@
                 <div class="reveal p-6 md:p-8 rounded-2xl shadow-lg bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
                     <form id="contactForm" novalidate class="flex flex-col gap-4">
 
-                        <label for="name" class="text-sm font-medium -mb-2">Nome</label>
-                        <input type="text" name="name" id="name" placeholder="Seu nome" autocomplete="name"
+                        <label for="name" class="text-sm font-medium -mb-2" data-i18n="form.name">Name</label>
+                        <input type="text" name="name" id="name" placeholder="Your name" data-i18n-attr="placeholder:form.namePh" autocomplete="name"
                             class="form-field border-teal-500 dark:border-teal-500">
-                        <span class="text-red-500 text-sm hide" id="name-error">Nome inválido.</span>
+                        <span class="text-red-500 text-sm hide" id="name-error" data-i18n="form.nameErr">Invalid name.</span>
 
-                        <label for="email" class="text-sm font-medium -mb-2">Email</label>
-                        <input type="email" name="email" id="email" placeholder="seu@email.com" autocomplete="email"
+                        <label for="email" class="text-sm font-medium -mb-2" data-i18n="form.email">Email</label>
+                        <input type="email" name="email" id="email" placeholder="you@email.com" data-i18n-attr="placeholder:form.emailPh" autocomplete="email"
                             class="form-field border-teal-500 dark:border-teal-500">
-                        <span class="text-red-500 text-sm hide" id="email-error">Email inválido.</span>
+                        <span class="text-red-500 text-sm hide" id="email-error" data-i18n="form.emailErr">Invalid email.</span>
 
-                        <label for="message" class="text-sm font-medium -mb-2">Mensagem</label>
-                        <textarea name="message" id="message" rows="5" placeholder="Conte um pouco sobre a vaga ou o projeto"
+                        <label for="message" class="text-sm font-medium -mb-2" data-i18n="form.message">Message</label>
+                        <textarea name="message" id="message" rows="5" placeholder="Tell me a bit about the position or the project" data-i18n-attr="placeholder:form.messagePh"
                             class="form-field border-teal-500 dark:border-teal-500"></textarea>
-                        <span class="text-red-500 text-sm hide" id="message-error">Mensagem inválida.</span>
+                        <span class="text-red-500 text-sm hide" id="message-error" data-i18n="form.messageErr">Invalid message.</span>
 
                         <button type="submit" id="submitBtn"
-                            class="mt-2 bg-teal-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-teal-500 transition">Enviar</button>
+                            class="mt-2 bg-teal-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-teal-500 transition" data-i18n="form.submit">Send</button>
 
-                        <p id="formError" class="text-red-500 text-sm mt-1 hide">Existem campos com erro, corrija antes de
-                            enviar.</p>
+                        <p id="formError" class="text-red-500 text-sm mt-1 hide" data-i18n="form.error">Some fields have errors, please fix them
+                            before sending.</p>
                     </form>
                 </div>
             </div>
@@ -657,8 +670,8 @@
             class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50 p-4">
             <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-xl text-center max-w-sm w-full">
                 <i class="fa-solid fa-circle-check text-4xl text-teal-500 mb-3"></i>
-                <p class="font-semibold mb-1">Mensagem enviada com sucesso!</p>
-                <p class="text-sm text-gray-600 dark:text-gray-400 mb-5">Obrigado pelo contato, respondo em breve.</p>
+                <p class="font-semibold mb-1" data-i18n="modal.title">Message sent successfully!</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-5" data-i18n="modal.text">Thanks for reaching out, I'll reply soon.</p>
                 <button id="closeModal"
                     class="bg-teal-600 text-white px-5 py-2 rounded-lg hover:bg-teal-500 transition">OK</button>
             </div>
@@ -670,13 +683,20 @@
     <footer class="py-8 border-t border-gray-200 dark:border-gray-700 transition-colors duration-200">
         <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
             <p class="text-center md:text-left">
-                © <span id="year">2026</span> Gregory Cardoso. Feito com HTML, Tailwind CSS e JavaScript.
+                © <span id="year">2026</span> Gregory Cardoso. <span data-i18n="footer.made">Built with HTML, Tailwind CSS and JavaScript.</span>
             </p>
-            <a href="#inicio" class="project-link">Voltar ao topo <i class="fa-solid fa-arrow-up"></i></a>
+            <a href="#inicio" class="project-link"><span data-i18n="footer.top">Back to top</span> <i class="fa-solid fa-arrow-up"></i></a>
         </div>
     </footer>
 
-    <!-- Scripts -->
+    <!-- Scripts: traduções (o inglês é o próprio HTML), depois o motor de idiomas -->
+    <script src="scripts/i18n/pt.js"></script>
+    <script src="scripts/i18n/es.js"></script>
+    <script src="scripts/i18n/fr.js"></script>
+    <script src="scripts/i18n/de.js"></script>
+    <script src="scripts/i18n/it.js"></script>
+    <script src="scripts/i18n/tr.js"></script>
+    <script src="scripts/i18n.js"></script>
     <script src="scripts/main.js"></script>
     <script src="scripts/form.js"></script>
 
